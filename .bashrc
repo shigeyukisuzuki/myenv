@@ -688,8 +688,9 @@ function gcd () {
 }
 
 # fzfでお気に入りコマンドを選択し、コマンドラインのカーソル位置に挿入する関数
-function fav() {
-	local selectedCommand="$(cat ~/myenv/favorites | fzf --reverse)"
+function fzfavorite() {
+	local selectedCommand="$(cat ~/myenv/favorites | 
+							 fzf --reverse --bind "ctrl-s:jump-accept" --bind "ctrl-f:page-down" --bind "ctrl-b:page-up")"
 	
 	# 選択されていない場合、終了
 	[ -z "$selectedCommand" ] && return
@@ -698,7 +699,7 @@ function fav() {
 	READLINE_LINE="${READLINE_LINE:0:$READLINE_POINT}${selectedCommand}${READLINE_LINE:$READLINE_POINT}"
 	READLINE_POINT=$((READLINE_POINT + ${#selectedCommand}))
 }
-bind -x '"\C-x\C-f": fav'
+bind -x '"\C-x\C-f": fzfavorite'
 
 function findPath() {
 	local promptString="$(echo -e "${PS1@P}" | tr -cd $'[:print:]\x1b')"
