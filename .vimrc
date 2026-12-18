@@ -39,7 +39,7 @@ endfunction
 " ターミナルマルチプレクサでのコピー用
 " vimの行番号・相対行番号の表示・非表示切替え
 " タブの表示
-set list listchars=tab:\|\ ,eol:↲
+set list listchars=tab:►\ ,eol:↲
 " tab文字,EOL文字の表示・非表示切替え
 function! ToggleNumberDisplayMode()
 	if s:numberDisplayMode
