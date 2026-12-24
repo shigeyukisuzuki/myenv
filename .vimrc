@@ -374,9 +374,10 @@ autocmd BufReadPost * if line('$') == 1 && getline(1) == '' | startinsert | endi
 
 " youtube動画URLリスト化
 function! ListiseURLsFromYoutube()
+    %s#https#\r&#g
     v/https/d
     v/ytimg/d
-    %s#^.*https://i.ytimg.com/vi/##
+    %s#^https://i.ytimg.com/vi/##
     %s#/hqdefault.*$##
     %s#^#https://www.youtube.com/watch?v=#
 endfunction
